@@ -269,3 +269,11 @@ From your review's list. No board was needed for either.
   `paper/writing/related_work.md` section 7. It adds 11 citations, including Hristozov et al. (HOST 2020), your missing anchor.
   Karcz et al. is back, since it does exist (PLOS ONE, doi 10.1371/journal.pone.0355179).
 - **Still open, needs the rig:** an honest c_h with r set from a target battery life, and one overnight run to measure it and the new tree.
+  Planned design (not implemented yet):
+  - **Charge in two stages.** Charge about 3.5 mJ (the measured forced-verify cost) when a HELLO is admitted. Charge the rest of the
+    handshake, about 26.5 mJ, only after the verify succeeds. The constants are `handshake_cost_j` and `challenge_cost_j` in `gate_policy.h`.
+  - **Set r from a battery-life target**, for example 5 % of the 580 mW idle draw, which is about 29 mW. The constants are
+    `ENERGY_BUDGET_CAPACITY_J` and `ENERGY_BUDGET_REFILL_J_PER_S` in `firmware/src/field_node/main.cpp`.
+  - **Expected result, to be measured on the rig:** the budget should not bind the forger, whose drain (17.5 mW) is below r. It should
+    bind the echoing insider, at about 1 admit/s.
+  - **Run:** one overnight run with this firmware and the new tree, then rewrite the budget paragraph and Limitations to match.
